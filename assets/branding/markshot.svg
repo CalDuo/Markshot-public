@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 80 80" role="img" aria-labelledby="title description">
+  <title id="title">Markshot</title>
+  <desc id="description">Blue capture corners and an M inside a gold annotation ring. Transparent background.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#0078D7" stroke-width="4.5" d="M8 24V8H24 M56 8H72V24 M72 56V72H56 M24 72H8V56"/>
+    <circle cx="40" cy="40" r="22" stroke="#FFC107" stroke-width="4.5"/>
+    <path stroke="#0078D7" stroke-width="4.2" d="M27 51V29L40 43L53 29V51"/>
+  </g>
+</svg>

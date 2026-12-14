@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "shape": "rectangle",
+      "x": 827,
+      "y": 79,
+      "width": 75,
+      "height": 71,
+      "note": "Label the download button “Export week” so riders know which dates it covers."
+    },
+    {
+      "shape": "ellipse",
+      "x": 41,
+      "y": 199,
+      "width": 149,
+      "height": 72,
+      "note": "Add “km” to the weekly total to match the units on each ride."
+    },
+    {
+      "shape": "rectangle",
+      "x": 628,
+      "y": 311,
+      "width": 186,
+      "height": 82,
+      "note": "Harbor Loop shows 00:76:12. Carry the extra hour and display 01:16:12."
+    }
+  ]
+}

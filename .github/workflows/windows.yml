@@ -1,0 +1,41 @@
+name: Windows checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build and run behavior checks
+        shell: cmd
+        run: scripts\build.cmd
+      - name: Create portable folder
+        shell: cmd
+        run: scripts\publish.cmd
+      - name: Render the packaged example
+        working-directory: artifacts/Markshot-portable
+        shell: pwsh
+        run: |
+          .\Markshot.exe render --image examples/dashboard.png --annotations examples/findings.json --output review | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "Render exited with $LASTEXITCODE" }
+          foreach ($file in 'review.png', 'marked.png', 'base.png', 'notes.md', 'manifest.json') {
+            if ((Get-Item -LiteralPath "review/$file").Length -eq 0) { throw "Empty output $file" }
+          }
+          $result = .\Markshot.exe accepted review | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $null -eq $result.marks -or $result.marks.Count -ne 0) {
+            throw "Pending findings must not appear in the accepted handoff"
+          }

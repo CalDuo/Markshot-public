@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Markshot/Markshot.csproj" />
+  <Project Path="tests/Markshot.Checks/Markshot.Checks.csproj" />
+</Solution>

@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem with Markshot on Windows.
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic examples only. Please see [SECURITY.md](https://github.com/CalDuo/Markshot-public/blob/main/SECURITY.md) for sensitive issues."
+  - type: input
+    id: environment
+    attributes:
+      label: Markshot version, Windows version and display scaling
+      placeholder: "0.2.0-preview.1, Windows 11 x64, 150%, one display"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "Can you reproduce this with Try sample review?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

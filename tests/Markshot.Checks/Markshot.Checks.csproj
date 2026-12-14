@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Fixture.cs" />
+    <Compile Include="DisplayFacts.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="FreehandChecks.cs" />
+    <Compile Include="EditorChecks.cs" />
+    <Compile Include="ReviewChecks.cs" />
+    <ProjectReference Include="../../src/Markshot/Markshot.csproj" />
+  </ItemGroup>
+</Project>
